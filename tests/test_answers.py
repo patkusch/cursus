@@ -15,7 +15,8 @@ def test_questions_page_lists_each_question_with_its_step_and_quote(expense):
 
 
 def test_only_answered_questions_are_added_to_the_text(expense_source):
-    answers = open(f"{EX}/answers.md").read()
+    with open(f"{EX}/answers.md", encoding="utf-8") as f:
+        answers = f.read()
     pairs = parse_answers(answers)
     assert len(pairs) == 1 and pairs[0][1].startswith("If the finance director refuses")
     text = text_with_answers(expense_source, answers)
@@ -28,7 +29,9 @@ def test_only_answered_questions_are_added_to_the_text(expense_source):
 def test_an_answered_gap_becomes_a_step_that_quotes_the_answer(expense_source):
     answered = load_reading(f"{EX}/reading-answered.json")
     assert has_errors(check(answered, expense_source))  # the new step is not in the original text
-    findings = check(answered, text_with_answers(expense_source, open(f"{EX}/answers.md").read()))
+    with open(f"{EX}/answers.md", encoding="utf-8") as f:
+        answers = f.read()
+    findings = check(answered, text_with_answers(expense_source, answers))
     assert findings == []  # no errors, and no "Not stated" warning any more
 
 

@@ -56,7 +56,8 @@ def test_build_refuses_a_reading_whose_quotes_are_not_in_the_text(tmp_path, caps
 
 
 def test_reading_wrapped_in_a_code_fence_still_loads(tmp_path):
-    raw = open("examples/hello/reading.json").read()
+    with open("examples/hello/reading.json", encoding="utf-8") as f:
+        raw = f.read()
     wrapped = tmp_path / "r.json"
     wrapped.write_text("Here you go:\n```json\n" + raw + "\n```\n")
     assert main(["check", str(wrapped)]) == 0
