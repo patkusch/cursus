@@ -56,7 +56,9 @@ def ollama(model: str, host: str = OLLAMA, *, temperature: float = 0.0, seed: Op
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read())["message"]["content"]
         except urllib.error.HTTPError as e:
-            raise ReadError(f"Ollama refused the request for '{model}': {e.read().decode('utf-8', 'replace')[:300]}") from e
+            said = e.read().decode('utf-8', 'replace')[:300]
+            e.close()
+            raise ReadError(f"Ollama refused the request for '{model}': {said}") from e
         except (urllib.error.URLError, TimeoutError) as e:
             raise ReadError(f"could not reach Ollama at {host}: {e}. Is it running?") from e
 
