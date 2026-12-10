@@ -226,3 +226,7 @@ Details are in [cursus/seed/NOTICE](cursus/seed/NOTICE).
 ---
 
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
