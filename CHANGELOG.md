@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `read` could spend minutes on a reading and then lose it because the file could not be saved. It now checks first.
 - When an author put a heading inside an answer, everything after it was dropped without a word.
 - `build --seed` with a file that is not a Visio drawing ended in a Python error.
 - A backslash in the process title crashed `build`.

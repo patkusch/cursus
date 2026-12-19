@@ -72,14 +72,16 @@ def cmd_prompt(args: argparse.Namespace) -> int:
 
 def cmd_read(args: argparse.Namespace) -> int:
     text, answered = _text(args)
+    out = Path(args.out)
+    if out.is_dir():
+        raise ReadError(f"{out} is a folder: give a file name to save the reading in, such as {out / 'reading.json'}")
+    out.parent.mkdir(parents=True, exist_ok=True)
     print(f"reading with {args.model} (up to {args.repairs} repair rounds)...")
     result = read(text or "", ollama(args.model, args.host), repairs=args.repairs, has_answers=answered)
     if result.process is None:
         print(f"error: no usable answer after {result.attempts} tries: {result.fault}", file=sys.stderr)
         return 2
     bad = _report(result.process, result.findings)
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(result.process.model_dump_json(by_alias=True, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} after {result.attempts} tr{'y' if result.attempts == 1 else 'ies'}, {result.seconds:.0f} s")
     if bad:
