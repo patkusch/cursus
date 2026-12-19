@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- A label such as "Amount <50?" could lose its text in the quick picture, because "<" was read as the start of web page code.
 - In the quick picture, steps named "a-b" and "a b" became one box, and a step named the same as its lane broke the picture.
 - A step quoting "approved" passed the source check when the text only said "unapproved". A quote must now be whole words from the text.
 - `--host localhost:11434` ended in a Python error, because `http://` was missing. It is now filled in.

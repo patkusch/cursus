@@ -47,3 +47,8 @@ def test_names_that_look_alike_stay_separate_boxes_in_the_picture():
     assert len(set(boxes)) == 3
     picture = to_mermaid(process(ids=("in", "finance", "out"), lane="finance"))
     assert "subgraph n_finance[" not in picture  # the box of that name is inside this lane
+
+
+def test_signs_in_a_label_are_shown_as_written_in_the_picture():
+    picture = to_mermaid(process("Is it <50 or #1; or >90?"))
+    assert "Is it #lt;50 or #35;1; or #gt;90?" in picture

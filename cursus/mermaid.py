@@ -21,7 +21,7 @@ def _id(raw: str) -> str:
 
 
 def _label(text: str) -> str:
-    return '"' + text.replace('"', "#quot;").replace("\n", " ") + '"'
+    return '"' + text.replace("#", "#35;").replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;").replace("\n", " ") + '"'
 
 
 def _names(keys: list[tuple[str, str]]) -> dict[tuple[str, str], str]:
