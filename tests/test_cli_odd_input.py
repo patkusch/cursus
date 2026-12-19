@@ -22,3 +22,11 @@ def test_answers_without_the_source_are_refused(tmp_path, capsys):
         assert main([*args, "--answers", str(ANSWERS)]) == 2
         assert "--answers needs --source" in capsys.readouterr().err
     assert list(tmp_path.iterdir()) == []
+
+def test_an_empty_text_is_refused_before_a_model_is_asked(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("cursus.cli.ollama", lambda *a: pytest.fail("a model was asked"))
+    empty = tmp_path / "empty.txt"
+    empty.write_text(" \n\n", encoding="utf-8")
+    for command in ("read", "prompt"):
+        assert main([command, str(empty)]) == 2
+        assert "has no text in it" in capsys.readouterr().err

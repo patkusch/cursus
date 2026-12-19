@@ -34,6 +34,8 @@ def _text(args: argparse.Namespace) -> tuple[str | None, bool]:
             raise ReadError("--answers needs --source: the answers are added to the text they are about")
         return None, False
     source = Path(args.source).read_text(encoding="utf-8")
+    if not source.strip():
+        raise ReadError(f"{args.source} has no text in it, so there is no process to read")
     if getattr(args, "answers", None):
         answers = Path(args.answers).read_text(encoding="utf-8")
         n = len(parse_answers(answers))
