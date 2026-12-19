@@ -96,3 +96,10 @@ def test_a_reading_that_cannot_be_saved_is_refused_before_the_model_runs(tmp_pat
     monkeypatch.setattr("cursus.cli.ollama", lambda *a: pytest.fail("a model was asked"))
     assert main(["read", str(SOURCE), "-o", str(tmp_path)]) == 2
     assert "is a folder" in capsys.readouterr().err
+
+
+def test_prompt_and_questions_make_the_folder_they_write_to(tmp_path):
+    for command, given in (("prompt", SOURCE), ("questions", READING)):
+        target = tmp_path / command / "new" / "page.txt"
+        assert main([command, str(given), "-o", str(target)]) == 0
+        assert target.stat().st_size > 0

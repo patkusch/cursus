@@ -59,11 +59,16 @@ def _report(p: Process, findings: list) -> bool:
     return has_errors(findings)
 
 
+def _save(path: str, text: str) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(text, encoding="utf-8")
+
+
 def cmd_prompt(args: argparse.Namespace) -> int:
     text, answered = _text(args)
     prompt = reading_prompt(text or "", has_answers=answered)
     if args.out:
-        Path(args.out).write_text(prompt, encoding="utf-8")
+        _save(args.out, prompt)
         print(f"wrote {args.out}")
     else:
         sys.stdout.write(prompt)
@@ -93,7 +98,7 @@ def cmd_questions(args: argparse.Namespace) -> int:
     p = load_reading(args.reading)
     page = questions_markdown(p)
     if args.out:
-        Path(args.out).write_text(page, encoding="utf-8")
+        _save(args.out, page)
         print(f"wrote {args.out}  ({len(p.questions)} questions)")
     else:
         sys.stdout.write(page)

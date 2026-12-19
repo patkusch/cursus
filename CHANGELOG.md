@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `prompt -o` and `questions -o` stopped when the folder did not exist yet. They now make it, as `read` and `build` do.
 - `read` could spend minutes on a reading and then lose it because the file could not be saved. It now checks first.
 - When an author put a heading inside an answer, everything after it was dropped without a word.
 - `build --seed` with a file that is not a Visio drawing ended in a Python error.
