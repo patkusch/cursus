@@ -41,9 +41,19 @@ def parse_reading(raw: str) -> Process:
     return settle(process)
 
 
+def ollama_url(host: str) -> str:
+    """Ollama itself accepts "0.0.0.0" or "127.0.0.1:11434", so fill in what is left out."""
+    host = host.strip().rstrip("/")
+    if host.lower().startswith(("http://", "https://")):
+        return host
+    name, _, port = host.partition(":")
+    return f"http://{'localhost' if name in ('', '0.0.0.0') else name}:{port or '11434'}"
+
+
 def ollama(model: str, host: str = OLLAMA, *, temperature: float = 0.0, seed: Optional[int] = None, timeout: float = 900) -> Ask:
     """A model served by Ollama on this machine. Nothing leaves the computer."""
     schema = reading_schema()
+    host = ollama_url(host)
 
     def ask(messages: list[dict]) -> str:
         # num_predict stops a model that runs on without closing its JSON; the cut-off answer then fails and is retried

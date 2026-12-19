@@ -40,3 +40,17 @@ def test_a_word_document_or_a_folder_gets_a_plain_message(tmp_path, capsys):
     assert "not a plain text file" in capsys.readouterr().err
     assert main(["prompt", str(tmp_path)]) == 2
     assert capsys.readouterr().err.startswith("error: ")
+
+def test_an_ollama_address_can_be_written_the_short_way():
+    from cursus.read import ollama_url
+
+    for given, want in (
+        ("localhost:11434", "http://localhost:11434"), ("mybox", "http://mybox:11434"), ("0.0.0.0", "http://localhost:11434"),
+        ("http://localhost:11434/", "http://localhost:11434"), ("https://models.example", "https://models.example"),
+    ):
+        assert ollama_url(given) == want
+
+
+def test_a_short_address_nobody_answers_on_is_a_plain_message(capsys):
+    assert main(["read", str(SOURCE), "--host", "127.0.0.1:1"]) == 2
+    assert "could not reach Ollama at http://127.0.0.1:1" in capsys.readouterr().err
