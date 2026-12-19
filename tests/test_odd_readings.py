@@ -58,3 +58,8 @@ def test_a_label_that_starts_with_an_equals_sign_is_text_not_a_formula(tmp_path)
     sheet = load_workbook(write_xlsx(process("=SUM(A1) is checked"), tmp_path / "t.xlsx")).active
     cell = sheet["B3"]
     assert (cell.value, cell.data_type) == ("=SUM(A1) is checked", "s")
+
+
+def test_a_comma_in_a_step_name_does_not_add_an_arrow():
+    table = rows(process(ids=("in", "a,b", "out")))
+    assert table[0][2] == table[1][0] == "a;b"

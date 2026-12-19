@@ -46,9 +46,9 @@ def rows(p: Process) -> list[list[str]]:
         exits = p.out_of(s.id)
         labels = [_one(f.label) for f in exits]
         out.append([
-            s.id,
+            _one(s.id),
             s.text,
-            ",".join(f.to_id for f in exits),
+            ",".join(_one(f.to_id) for f in exits),
             ",".join(labels) if any(labels) else "",
             SHAPE_TYPE[s.kind],
             lane_name.get(s.lane or "", ""),
