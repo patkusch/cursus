@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- `read --repairs -1` crashed, and `score --runs 0` scored nothing. Numbers that make no sense are now refused.
+
 ### Added
 - A readable page report, with tests for its questions, sources, checks and table escaping.
 

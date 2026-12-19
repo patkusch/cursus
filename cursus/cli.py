@@ -128,6 +128,19 @@ def cmd_score(args: argparse.Namespace) -> int:
     return run_board(args)
 
 
+def _at_least(least: int):
+    def number(text: str) -> int:
+        try:
+            n = int(text)
+        except ValueError:
+            n = least - 1
+        if n < least:
+            raise argparse.ArgumentTypeError(f"must be a whole number, {least} or more, not {text}")
+        return n
+
+    return number
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cursus", description="Turn a written description of a process into a Visio flow.")
     parser.add_argument("--version", action="version", version=__version__)
@@ -150,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("-o", "--out", default="reading.json", help="where to write the reading (default: reading.json)")
     a.add_argument("--model", default="gemma3:12b", help="Ollama model name (default: gemma3:12b)")
     a.add_argument("--host", default=OLLAMA, help=f"Ollama address (default: {OLLAMA})")
-    a.add_argument("--repairs", type=int, default=2, help="how many times to send faults back (default: 2)")
+    a.add_argument("--repairs", type=_at_least(0), default=2, help="how many times to send faults back (default: 2)")
     a.set_defaults(run=cmd_read)
 
     a = sub.add_parser("questions", help="write the reading's open questions as a page for the author to answer")
@@ -174,8 +187,8 @@ def main(argv: list[str] | None = None) -> int:
 
     a = sub.add_parser("score", help="score a model's readings against the reference processes in bench/")
     a.add_argument("--model", action="append", help="Ollama model to score (repeatable)")
-    a.add_argument("--runs", type=int, default=3, help="readings per case (default: 3)")
-    a.add_argument("--repairs", type=int, default=2, help="repair rounds per reading (default: 2)")
+    a.add_argument("--runs", type=_at_least(1), default=3, help="readings per case (default: 3)")
+    a.add_argument("--repairs", type=_at_least(0), default=2, help="repair rounds per reading (default: 2)")
     a.add_argument("--host", default=OLLAMA)
     a.add_argument("--bench", default="bench", help="folder holding cases/ and results/ (default: bench)")
     a.add_argument("--only", action="append", help="score only this case (repeatable)")
