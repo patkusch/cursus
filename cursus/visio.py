@@ -301,8 +301,11 @@ def write_vsdx(p: Process, path: Path | str, *, recalc: bool = True, when: Optio
     """
     p = with_stubs(p)
     layout = lay_out(p)
-    with zipfile.ZipFile(io.BytesIO(Path(seed).read_bytes() if seed else _seed_bytes())) as z:
-        parts = {name: z.read(name) for name in z.namelist()}
+    try:
+        with zipfile.ZipFile(io.BytesIO(Path(seed).read_bytes() if seed else _seed_bytes())) as z:
+            parts = {name: z.read(name) for name in z.namelist()}
+    except zipfile.BadZipFile as e:
+        raise ValueError(f"{seed} is not a Visio drawing (.vsdx)") from e
     if "visio/masters/masters.xml" not in parts or "visio/pages/page1.xml" not in parts:
         raise ValueError("the seed is not a Visio drawing with stock shapes in it")
     masters = seed_masters(parts)

@@ -78,3 +78,10 @@ def test_a_backslash_in_the_title_is_kept(tmp_path):
 
     with zipfile.ZipFile(path) as z:
         assert r"<dc:title>Claims \Branch \1</dc:title>" in z.read("docProps/core.xml").decode("utf-8")
+
+
+def test_a_seed_that_is_not_a_drawing_gets_a_plain_message(tmp_path, capsys):
+    junk = tmp_path / "mine.vsdx"
+    junk.write_text("not a drawing")
+    assert main(["build", str(READING), "--out", str(tmp_path / "out"), "--seed", str(junk)]) == 2
+    assert "mine.vsdx is not a Visio drawing (.vsdx)" in capsys.readouterr().err
