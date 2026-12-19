@@ -30,6 +30,8 @@ def load_reading(path: Path | str) -> Process:
 def _text(args: argparse.Namespace) -> tuple[str | None, bool]:
     """The text a reading is checked against: the source, plus the author's answers when given."""
     if not getattr(args, "source", None):
+        if getattr(args, "answers", None):
+            raise ReadError("--answers needs --source: the answers are added to the text they are about")
         return None, False
     source = Path(args.source).read_text(encoding="utf-8")
     if getattr(args, "answers", None):

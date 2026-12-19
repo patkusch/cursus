@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `check` and `build` ignored `--answers` when `--source` was not given too, so nothing was checked against the answers. They now say what is missing.
 - `read --repairs -1` crashed, and `score --runs 0` scored nothing. Numbers that make no sense are now refused.
 
 ### Added

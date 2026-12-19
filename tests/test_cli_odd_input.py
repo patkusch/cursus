@@ -16,3 +16,9 @@ def test_a_number_of_tries_that_makes_no_sense_is_refused(capsys):
             main(args)
         assert e.value.code == 2
         assert "or more" in capsys.readouterr().err
+
+def test_answers_without_the_source_are_refused(tmp_path, capsys):
+    for args in (["check", str(READING)], ["build", str(READING), "--out", str(tmp_path)]):
+        assert main([*args, "--answers", str(ANSWERS)]) == 2
+        assert "--answers needs --source" in capsys.readouterr().err
+    assert list(tmp_path.iterdir()) == []
