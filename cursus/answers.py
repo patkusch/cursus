@@ -35,7 +35,8 @@ def questions_markdown(p: Process) -> str:
 def parse_answers(markdown: str) -> list[tuple[str, str]]:
     """(question, answer) for every question that has an answer."""
     out: list[tuple[str, str]] = []
-    for block in re.split(r"^## +", markdown, flags=re.M)[1:]:
+    numbered = re.search(r"^## +\d+\.", markdown, flags=re.M)  # our own headings are; one the author adds to an answer is not
+    for block in re.split(r"^## +(?=\d+\.)" if numbered else r"^## +", markdown, flags=re.M)[1:]:
         head, _, rest = block.partition("\n")
         question = re.sub(r"^\d+\.\s*", "", head).strip()
         if ANSWER not in rest:

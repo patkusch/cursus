@@ -85,3 +85,8 @@ def test_a_seed_that_is_not_a_drawing_gets_a_plain_message(tmp_path, capsys):
     junk.write_text("not a drawing")
     assert main(["build", str(READING), "--out", str(tmp_path / "out"), "--seed", str(junk)]) == 2
     assert "mine.vsdx is not a Visio drawing (.vsdx)" in capsys.readouterr().err
+
+
+def test_an_answer_with_a_heading_in_it_is_kept_whole():
+    page = "## 1. What if?\n\nAnswer: Ask first.\n\n## Exceptions\nNone on Fridays.\n\n## 2. And then?\n\nAnswer: Stop."
+    assert parse_answers(page) == [("What if?", "Ask first. ## Exceptions None on Fridays."), ("And then?", "Stop.")]

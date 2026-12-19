@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- When an author put a heading inside an answer, everything after it was dropped without a word.
 - `build --seed` with a file that is not a Visio drawing ended in a Python error.
 - A backslash in the process title crashed `build`.
 - Text copied from Word can hold hidden characters. They made a Visio file that would not open and crashed the Excel table. They are now written as spaces.
