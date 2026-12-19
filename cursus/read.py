@@ -65,6 +65,8 @@ def ollama(model: str, host: str = OLLAMA, *, temperature: float = 0.0, seed: Op
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read())["message"]["content"]
+        except (ValueError, KeyError, TypeError) as e:
+            raise ReadError(f"the program at {host} did not answer the way Ollama does. Is --host right?") from e
         except urllib.error.HTTPError as e:
             said = e.read().decode('utf-8', 'replace')[:300]
             e.close()
