@@ -30,3 +30,13 @@ def test_an_empty_text_is_refused_before_a_model_is_asked(tmp_path, capsys, monk
     for command in ("read", "prompt"):
         assert main([command, str(empty)]) == 2
         assert "has no text in it" in capsys.readouterr().err
+
+def test_a_word_document_or_a_folder_gets_a_plain_message(tmp_path, capsys):
+    word = tmp_path / "process.docx"
+    word.write_bytes(b"PK\x03\x04\xff\xfe\x80 not text")
+    assert main(["prompt", str(word)]) == 2
+    assert "not a plain text file" in capsys.readouterr().err
+    assert main(["check", str(word)]) == 2
+    assert "not a plain text file" in capsys.readouterr().err
+    assert main(["prompt", str(tmp_path)]) == 2
+    assert capsys.readouterr().err.startswith("error: ")

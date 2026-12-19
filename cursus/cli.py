@@ -19,10 +19,17 @@ from cursus.visio import verify, write_vsdx
 ReadingError = ReadError
 
 
+def _read_file(path: Path | str) -> str:
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        raise ReadError(f"{path} is not a plain text file. Save a Word or PDF document as text (UTF-8) first") from e
+
+
 def load_reading(path: Path | str) -> Process:
     path = Path(path)
     try:
-        return parse_reading(path.read_text(encoding="utf-8"))
+        return parse_reading(_read_file(path))
     except ReadError as e:
         raise ReadError(f"{path}: {e}") from e
 
@@ -33,11 +40,11 @@ def _text(args: argparse.Namespace) -> tuple[str | None, bool]:
         if getattr(args, "answers", None):
             raise ReadError("--answers needs --source: the answers are added to the text they are about")
         return None, False
-    source = Path(args.source).read_text(encoding="utf-8")
+    source = _read_file(args.source)
     if not source.strip():
         raise ReadError(f"{args.source} has no text in it, so there is no process to read")
     if getattr(args, "answers", None):
-        answers = Path(args.answers).read_text(encoding="utf-8")
+        answers = _read_file(args.answers)
         n = len(parse_answers(answers))
         print(f"{n} answered question{'s' if n != 1 else ''} added to the text")
         return text_with_answers(source, answers), n > 0
@@ -202,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (ReadError, FileNotFoundError) as e:
+    except (ReadError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 

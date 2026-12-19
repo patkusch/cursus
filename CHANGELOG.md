@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- Giving it a Word document or a folder ended in a Python error. It now says the file is not plain text and what to do.
 - An empty text file was sent to the model, which then had to make up a process. It is now refused.
 - `check` and `build` ignored `--answers` when `--source` was not given too, so nothing was checked against the answers. They now say what is missing.
 - `read --repairs -1` crashed, and `score --runs 0` scored nothing. Numbers that make no sense are now refused.
