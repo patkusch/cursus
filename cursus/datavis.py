@@ -66,6 +66,10 @@ def write_xlsx(p: Process, path: Path | str) -> Path:
     data = rows(p)
     for row in data:
         ws.append(row)
+    for cells in ws.iter_rows(min_row=2):
+        for cell in cells:
+            if cell.data_type == "f":  # text from a reading is never a formula, even when it starts with "="
+                cell.data_type = "s"
     table = Table(displayName="ProcessData", ref=f"A1:H{len(data) + 1}")
     table.tableStyleInfo = TableStyleInfo(name="TableStyleMedium2", showRowStripes=True)
     ws.add_table(table)

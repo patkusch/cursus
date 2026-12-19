@@ -52,3 +52,9 @@ def test_names_that_look_alike_stay_separate_boxes_in_the_picture():
 def test_signs_in_a_label_are_shown_as_written_in_the_picture():
     picture = to_mermaid(process("Is it <50 or #1; or >90?"))
     assert "Is it #lt;50 or #35;1; or #gt;90?" in picture
+
+
+def test_a_label_that_starts_with_an_equals_sign_is_text_not_a_formula(tmp_path):
+    sheet = load_workbook(write_xlsx(process("=SUM(A1) is checked"), tmp_path / "t.xlsx")).active
+    cell = sheet["B3"]
+    assert (cell.value, cell.data_type) == ("=SUM(A1) is checked", "s")
