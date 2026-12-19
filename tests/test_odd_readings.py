@@ -39,3 +39,11 @@ def test_a_quote_must_be_whole_words():
     assert not quote_found("pay the claim", "They repay the claimant.")
     assert quote_found("approved", "The claim is approved.")
     assert quote_found("£50 or more", "Claims of £50 or more go to finance.")
+
+
+def test_names_that_look_alike_stay_separate_boxes_in_the_picture():
+    picture = to_mermaid(process(ids=("a-b", "a b", "a_b")))
+    boxes = [line.split("[")[0].split("(")[0].strip() for line in picture.splitlines() if '"' in line]
+    assert len(set(boxes)) == 3
+    picture = to_mermaid(process(ids=("in", "finance", "out"), lane="finance"))
+    assert "subgraph n_finance[" not in picture  # the box of that name is inside this lane
