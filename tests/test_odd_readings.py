@@ -63,3 +63,9 @@ def test_a_label_that_starts_with_an_equals_sign_is_text_not_a_formula(tmp_path)
 def test_a_comma_in_a_step_name_does_not_add_an_arrow():
     table = rows(process(ids=("in", "a,b", "out")))
     assert table[0][2] == table[1][0] == "a;b"
+
+
+def test_hidden_control_characters_do_not_spoil_the_files(tmp_path):
+    p = process("Check\x0bthe \x02claim", title="Claims\x0c")
+    assert verify(write_vsdx(p, tmp_path / "t.vsdx")) == []
+    assert load_workbook(write_xlsx(p, tmp_path / "t.xlsx")).active["B3"].value == "Check the  claim"

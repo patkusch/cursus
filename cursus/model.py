@@ -65,6 +65,14 @@ class Process(BaseModel):
         return [f for f in self.flows if f.to_id == step_id]
 
 
+_HIDDEN = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def printable(text: str) -> str:
+    """Control characters, such as the line break Word puts inside a paragraph, cannot be stored in a Visio or Excel file."""
+    return _HIDDEN.sub(" ", text)
+
+
 NOT_STATED = "Not stated"
 
 _FOLD = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u00a0": " "})

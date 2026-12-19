@@ -10,7 +10,7 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-from cursus.model import Process, with_stubs
+from cursus.model import Process, printable, with_stubs
 
 COLUMNS = [
     "Process Step ID",
@@ -65,7 +65,7 @@ def write_xlsx(p: Process, path: Path | str) -> Path:
     ws.append(COLUMNS)
     data = rows(p)
     for row in data:
-        ws.append(row)
+        ws.append([printable(cell) for cell in row])
     for cells in ws.iter_rows(min_row=2):
         for cell in cells:
             if cell.data_type == "f":  # text from a reading is never a formula, even when it starts with "="

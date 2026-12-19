@@ -21,7 +21,7 @@ from typing import Optional
 from xml.etree import ElementTree
 
 from cursus.layout import HEADER_W, MM, Box, Layout, Route, lay_out
-from cursus.model import Process, Step, with_stubs
+from cursus.model import Process, Step, printable, with_stubs
 
 NS = "http://schemas.microsoft.com/office/visio/2012/main"
 PAGE_HEAD = (
@@ -57,12 +57,12 @@ def num(x: float) -> str:
 
 def attr(text: str) -> str:
     """Text made safe for a single-quoted XML attribute."""
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", printable(text)).strip()
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&apos;")
 
 
 def body(text: str) -> str:
-    return text.strip().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return printable(text).strip().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 # ------------------------------------------------------------------ the seed

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- Text copied from Word can hold hidden characters. They made a Visio file that would not open and crashed the Excel table. They are now written as spaces.
 - A step name with a comma in it became two steps in the Excel table, so the arrow led nowhere.
 - A step whose words start with "=" was written to the Excel table as a formula.
 - A label such as "Amount <50?" could lose its text in the quick picture, because "<" was read as the start of web page code.
