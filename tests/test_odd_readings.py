@@ -69,3 +69,12 @@ def test_hidden_control_characters_do_not_spoil_the_files(tmp_path):
     p = process("Check\x0bthe \x02claim", title="Claims\x0c")
     assert verify(write_vsdx(p, tmp_path / "t.vsdx")) == []
     assert load_workbook(write_xlsx(p, tmp_path / "t.xlsx")).active["B3"].value == "Check the  claim"
+
+
+def test_a_backslash_in_the_title_is_kept(tmp_path):
+    path = write_vsdx(process(title=r"Claims \Branch \1"), tmp_path / "t.vsdx")
+    assert verify(path) == []
+    import zipfile
+
+    with zipfile.ZipFile(path) as z:
+        assert r"<dc:title>Claims \Branch \1</dc:title>" in z.read("docProps/core.xml").decode("utf-8")

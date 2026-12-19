@@ -276,7 +276,7 @@ def _set_view(xml: str, cx: float, cy: float) -> str:
 
 def _core(xml: str, title: str, when: datetime) -> str:
     stamp = when.strftime("%Y-%m-%dT%H:%M:%SZ")
-    xml = re.sub(r"<dc:title>.*?</dc:title>", f"<dc:title>{body(title)}</dc:title>", xml, flags=re.S)
+    xml = re.sub(r"<dc:title>.*?</dc:title>", lambda _: f"<dc:title>{body(title)}</dc:title>", xml, flags=re.S)
     xml = re.sub(r"<dc:creator>.*?</dc:creator>", "<dc:creator>cursus</dc:creator>", xml, flags=re.S)
     xml = re.sub(r"<cp:lastModifiedBy>.*?</cp:lastModifiedBy>", "<cp:lastModifiedBy>cursus</cp:lastModifiedBy>", xml, flags=re.S)
     xml = re.sub(r"<cp:keywords>.*?</cp:keywords>", "<cp:keywords></cp:keywords>", xml, flags=re.S)
