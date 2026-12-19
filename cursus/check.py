@@ -6,6 +6,7 @@ really in the text. A reading with errors is not drawn.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from typing import Literal, Optional
 
@@ -143,7 +144,11 @@ def check_shape(p: Process) -> list[Finding]:
 
 def quote_found(quote: str, source: str) -> bool:
     q = fold(quote).strip(" .\"'")
-    return bool(q) and q in fold(source)
+    if not q:
+        return False
+    # whole words only: "approved" is not a quote from "unapproved"
+    before, after = r"(?<!\w)" if q[0].isalnum() else "", r"(?!\w)" if q[-1].isalnum() else ""
+    return re.search(before + re.escape(q) + after, fold(source)) is not None
 
 
 def check_source(p: Process, source: str) -> list[Finding]:
