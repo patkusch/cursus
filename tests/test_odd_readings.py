@@ -103,3 +103,10 @@ def test_prompt_and_questions_make_the_folder_they_write_to(tmp_path):
         target = tmp_path / command / "new" / "page.txt"
         assert main([command, str(given), "-o", str(target)]) == 0
         assert target.stat().st_size > 0
+
+
+def test_a_case_that_does_not_exist_is_refused(tmp_path, capsys):
+    (tmp_path / "cases").mkdir()
+    assert main(["score", "--bench", str(tmp_path), "--model", "m", "--only", "nosuch"]) == 2
+    assert "no case called nosuch" in capsys.readouterr().err
+    assert not (tmp_path / "SCOREBOARD.md").exists()

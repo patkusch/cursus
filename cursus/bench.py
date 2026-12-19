@@ -196,6 +196,9 @@ def run_board(args) -> int:
         if not args.model:
             print("error: name at least one --model, or use --table to rebuild from saved results")
             return 2
+        unknown = sorted(set(args.only or []) - {name for name, _, _ in cases(bench)})
+        if unknown:
+            raise ReadError(f"there is no case called {', '.join(unknown)} in {bench / 'cases'}")
         for model in args.model:
             run_model(bench, model, args.host, args.runs, args.repairs, args.only)
     out = bench / "SCOREBOARD.md"

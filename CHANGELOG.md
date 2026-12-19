@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `score --only` with a mistyped case name ran nothing and still said it had written the scoreboard.
 - `prompt -o` and `questions -o` stopped when the folder did not exist yet. They now make it, as `read` and `build` do.
 - `read` could spend minutes on a reading and then lose it because the file could not be saved. It now checks first.
 - When an author put a heading inside an answer, everything after it was dropped without a word.
